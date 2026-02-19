@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse AI | Strategic Audit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f8fafc; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            color: #0f172a; 
+            -webkit-font-smoothing: antialiased;
+        }
+        .bento-card { 
+            background: #ffffff; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 24px; 
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+        .progress-bg { background: #f1f5f9; height: 10px; border-radius: 12px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 12px; transition: width 1s ease-in-out; }
+        .state-warning { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }
+        .state-missing { background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
+        .state-pro { background: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; }
+        .state-excellent { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .dark-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 lg:p-16">
+    <div class="max-w-6xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-indigo-200">D</div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">DevPulse AI</h1>
+                    <p class="text-xs text-indigo-500 uppercase tracking-[0.2em] font-bold">Placement Intelligence v2.6</p>
+                </div>
+            </div>
+            <div class="flex gap-3 w-full md:w-auto">
+                <a href="/" class="flex-1 md:flex-none text-center px-6 py-2.5 text-sm font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition">New Scan</a>
+                <button onclick="window.print()" class="flex-1 md:flex-none bg-slate-900 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-700 shadow-md transition-all">Export PDF</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-4 space-y-8">
+                <div class="bento-card p-10 text-center border-t-4 {% if score > 75 %}border-t-emerald-400{% else %}border-t-orange-400{% endif %}">
+                    {% if score > 75 %}
+                        <span class="state-excellent px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide">Ready for Placement</span>
+                    {% else %}
+                        <span class="state-warning px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide">Needs Optimization</span>
+                    {% endif %}
+
+                    <div class="mt-8 mb-8">
+                        <span class="text-9xl font-black text-slate-900 tracking-tighter">{{ score }}</span>
+                        <span class="text-3xl text-slate-300 font-bold">/100</span>
+                    </div>
+                    
+                    <div class="space-y-8 text-left mt-10">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-500 uppercase mb-3">
+                                <span>Keyword Alignment</span>
+                                <span class="text-indigo-600">{{ keyword_score }}%</span>
+                            </div>
+                            <div class="progress-bg"><div class="progress-fill bg-indigo-500" style="width: {{ keyword_score }}%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-500 uppercase mb-3">
+                                <span>Metric Density</span>
+                                <span class="text-emerald-600">{{ impact_score }}%</span>
+                            </div>
+                            <div class="progress-bg"><div class="progress-fill bg-emerald-500" style="width: {{ impact_score }}%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dark-card p-8 rounded-[32px] text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h4 class="text-indigo-400 text-xs font-black uppercase tracking-widest mb-3">Market Pulse</h4>
+                        <p class="text-sm leading-relaxed text-slate-300">
+                            Candidates who address the <span class="text-white font-bold underline decoration-indigo-500 underline-offset-4">{{ missing|length }} missing keywords</span> see a significant increase in callback rates for Data & Tech roles.
+                        </p>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-8">
+                
+                <div class="bento-card p-8 md:p-10">
+                    <h2 class="text-base font-black text-slate-900 uppercase tracking-wider flex items-center gap-3 mb-8">
+                        <span class="w-3 h-3 bg-indigo-500 rounded-full animate-pulse"></span> 01. Critical Knowledge Gaps
+                    </h2>
+                    {% if missing %}
+                        <p class="text-sm text-slate-500 mb-8 leading-relaxed">The AI detected that your resume lacks these specific identifiers required by the employer:</p>
+                        <div class="flex flex-wrap gap-4">
+                            {% for skill in missing %}
+                            <div class="state-missing px-5 py-3 rounded-2xl text-xs font-bold flex items-center gap-3 hover:scale-105 transition-transform cursor-default">
+                                {{ skill }} <span class="opacity-40 text-sm">✕</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-sm text-emerald-600 font-bold">Excellent! Your resume covers all primary technical keywords found in the job description.</p>
+                    {% endif %}
+                </div>
+
+                <div class="bento-card p-8 md:p-10">
+                    <h2 class="text-base font-black text-slate-900 uppercase tracking-wider mb-8 flex items-center gap-3">
+                        <span class="w-3 h-3 bg-emerald-500 rounded-full"></span> 02. Impact Calibration
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                            <span class="text-[10px] font-black text-slate-400 uppercase block mb-4 tracking-widest">Current Phrasing (Generic)</span>
+                            <p class="text-[13px] text-slate-500 leading-relaxed italic">"Responsible for analyzing data and creating reports for the team."</p>
+                        </div>
+                        <div class="p-6 state-pro rounded-2xl relative border-2 border-emerald-100 shadow-sm">
+                            <span class="absolute -top-3 right-6 text-[10px] font-black bg-emerald-600 text-white px-3 py-1 rounded-full uppercase shadow-lg">Recommended</span>
+                            <span class="text-[10px] font-black text-emerald-700 uppercase block mb-4 tracking-widest">AI Upgrade</span>
+                            <p class="text-[13px] text-emerald-900 leading-relaxed font-bold">
+                                {% if impact_score < 70 %}
+                                    "Leveraged analytical tools to identify trends that 
+                                    <span class="underline decoration-emerald-400">increased operational efficiency by 20%</span>."
+                                {% else %}
+                                    "Engineered high-performance data pipelines that 
+                                    <span class="underline decoration-emerald-400">improved throughput by 35%</span>."
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between p-4 bg-slate-100/50 rounded-2xl">
+                    <p class="text-xs text-slate-500 mb-4 md:mb-0">
+                        Analysis based on <span class="text-slate-900 font-bold italic">Real-Time Placement Trends</span>
+                    </p>
+                    <a href="/" class="w-full md:w-auto px-6 py-2 text-xs font-black text-indigo-600 hover:text-indigo-800 transition-colors flex items-center justify-center gap-2">
+                        RE-RUN SCAN AFTER UPDATING <span class="text-lg">→</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

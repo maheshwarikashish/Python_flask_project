@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse AI | Resume Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: radial-gradient(circle at top right, #f8fafc, #eff6ff); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        }
+        .action-button {
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+        .action-button:hover {
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+        .input-focus:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+        }
+        /* Ensures the file input is clickable and on top */
+        .file-input-wrapper:hover {
+            border-color: #3b82f6;
+            background-color: rgba(239, 246, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[100px] -z-10"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-400/10 rounded-full blur-[100px] -z-10"></div>
+
+    <div class="max-w-2xl w-full glass-card p-8 md:p-10 rounded-[2.5rem] relative">
+        
+        <div class="text-center mb-8">
+            <div class="inline-block px-4 py-1.5 mb-4 rounded-full bg-blue-50 border border-blue-100">
+                <span class="text-blue-600 text-xs font-bold uppercase tracking-widest">AI-Powered Analysis</span>
+            </div>
+            <h1 class="text-5xl font-extrabold text-slate-900 mb-3 tracking-tight">
+                DevPulse <span class="text-blue-600">AI</span>
+            </h1>
+            <p class="text-slate-500 text-lg">Bridge the gap between your resume and your dream job.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="bg-red-50 border border-red-100 text-red-600 p-4 rounded-2xl mb-6 text-sm flex items-center gap-3">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="space-y-6">
+            
+            <div class="space-y-2">
+                <label class="text-sm font-bold text-slate-700 ml-1">Target Job Description</label>
+                <textarea 
+                    name="job_description" 
+                    rows="4" 
+                    class="w-full bg-white border border-slate-200 rounded-2xl p-4 text-slate-800 placeholder-slate-400 outline-none input-focus transition-all"
+                    placeholder="Paste the job requirements here..."
+                    required></textarea>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-bold text-slate-700 ml-1">Your Professional Resume</label>
+                <div class="file-input-wrapper group border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center transition-all cursor-pointer relative bg-slate-50/50">
+                    
+                    <input type="file" name="resume" id="resume-input" 
+                           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-50" 
+                           required>
+                    
+                    <div class="space-y-3 relative z-10">
+                        <div class="w-16 h-16 bg-white shadow-sm border border-slate-100 rounded-2xl flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <p id="file-label" class="text-slate-600 font-medium">Drag & Drop Resume or <span class="text-blue-600">Browse</span></p>
+                        <p id="file-sub-label" class="text-xs text-slate-400 font-semibold tracking-wide">PDF, DOCX (Standard Industry Formats)</p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full action-button text-white font-bold py-5 rounded-2xl text-lg flex items-center justify-center gap-3">
+                <span>Analyze Alignment</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('resume-input');
+        const fileLabel = document.getElementById('file-label');
+        const fileSubLabel = document.getElementById('file-sub-label');
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                const fileSize = (e.target.files[0].size / 1024).toFixed(1); // KB
+                
+                // Visual feedback that file is attached
+                fileLabel.innerHTML = `<span class="text-blue-600 font-bold">File Selected: ${fileName}</span>`;
+                fileSubLabel.innerHTML = `<span class="text-emerald-500 font-bold">Size: ${fileSize} KB - Ready to analyze</span>`;
+                
+                // Change border color to show success
+                fileInput.parentElement.classList.add('border-blue-400');
+                fileInput.parentElement.classList.add('bg-blue-50');
+            }
+        });
+    </script>
+</body>
+</html>
